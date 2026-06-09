@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiProjekt.SummaryPage"
+             Title="Zusammenfassung"
+             BackgroundColor="#F2EDE4">
+    <ScrollView>
+        <VerticalStackLayout x:Name="PageContainer" Spacing="0" MaximumWidthRequest="760" HorizontalOptions="Fill">
+            <Grid x:Name="HeaderGrid" BackgroundColor="#001D34" Padding="20,16" ColumnDefinitions="52,*,44" ColumnSpacing="12">
+                <Image Source="greekspot_logo.png" WidthRequest="48" HeightRequest="48" />
+                <VerticalStackLayout Grid.Column="1" Spacing="0" VerticalOptions="Center">
+                    <Label Text="GREEK SPOT" FontSize="19" FontAttributes="Bold" TextColor="White" />
+                    <Label Text="Authentisch. Griechisch. Geniessen." FontSize="11" TextColor="#F2EDE4" />
+                </VerticalStackLayout>
+                <Label Grid.Column="2" Text="🛒" FontSize="28" TextColor="#FFD700" VerticalTextAlignment="Center" HorizontalTextAlignment="Center" />
+            </Grid>
+            <VerticalStackLayout x:Name="ContentContainer" Padding="20,18,20,28" Spacing="16">
+            <Grid x:Name="StepGrid" ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="8" Margin="0,0,0,6">
+                <Border BackgroundColor="#001D34" WidthRequest="24" HeightRequest="24"><Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape><Label Text="1" TextColor="White" FontSize="12" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" /></Border>
+                <Label Grid.Column="1" Text="Bestellung" FontSize="12" TextColor="#001D34" VerticalOptions="Center" />
+                <Border Grid.Column="2" BackgroundColor="#001D34" WidthRequest="24" HeightRequest="24"><Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape><Label Text="2" TextColor="White" FontSize="12" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" /></Border>
+                <Label Grid.Column="3" Text="Daten &amp; Adresse" FontSize="12" TextColor="#001D34" VerticalOptions="Center" />
+                <Border Grid.Column="4" BackgroundColor="#FFD700" WidthRequest="24" HeightRequest="24"><Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape><Label Text="3" TextColor="#001D34" FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" /></Border>
+            </Grid>
+            <Label x:Name="PageTitle" Text="Bestellung bestätigen" FontSize="28" FontAttributes="Bold" TextColor="#001D34" />
+            <Border BackgroundColor="#EAF6EC" Stroke="#9DCFA8" Padding="12">
+                <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                <Label Text="Ihre Angaben sind gültig. Bitte überprüfen Sie die Details und schicken Sie die Bestellung ab." TextColor="#205B2C" FontSize="14" />
+            </Border>
+            <Border Stroke="#A67C52" BackgroundColor="White" Padding="16">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+                <Label x:Name="SummaryLabel" FontSize="17" TextColor="#333333" LineHeight="1.35" />
+            </Border>
+            <Label Text="Die Daten bleiben beim Wechsel zwischen den Seiten erhalten. Sie können zur Bestellung zurückkehren und Anpassungen vornehmen." FontSize="14" TextColor="#6B6258" />
+            <Border BackgroundColor="#EEF4FA" Stroke="#C7D7E5" Padding="12">
+                <Border.StrokeShape><RoundRectangle CornerRadius="8" /></Border.StrokeShape>
+                <Label Text="Die Lieferzeit beträgt ca. 30-45 Minuten. Sie erhalten eine Bestätigung per E-Mail." TextColor="#001D34" FontSize="14" />
+            </Border>
+            <Button Text="Bestellung abschicken" Clicked="OnSendClicked" BackgroundColor="#FDB51B" TextColor="#001D34" FontAttributes="Bold" CornerRadius="6" />
+            <Grid x:Name="ActionGrid" ColumnDefinitions="*,*" ColumnSpacing="10" RowSpacing="10">
+                <Button Text="Zurück" Clicked="OnBackClicked" BackgroundColor="#D9D9D9" TextColor="#2F4A63" CornerRadius="6" />
+                <Button Grid.Column="1" Text="Speisekarte" Clicked="OnMenuClicked" BackgroundColor="#FFD700" TextColor="#2F4A63" FontAttributes="Bold" CornerRadius="6" />
+            </Grid>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

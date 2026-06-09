@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiProjekt.InfoPage"
+             Title="Über uns"
+             BackgroundColor="#F2EDE4">
+    <ScrollView>
+        <VerticalStackLayout Padding="18,16,18,28" Spacing="16" MaximumWidthRequest="820" HorizontalOptions="Center">
+            <Image Source="greekspot_logo.png" WidthRequest="130" HeightRequest="130" HorizontalOptions="Center" />
+            <Label Text="Über uns" FontSize="30" FontAttributes="Bold" TextColor="#2F4A63" />
+            <Label Text="GreekSpot bringt ein Stück Griechenland nach Liebefeld: ehrliche Küche, frische Zutaten und Gerichte, die nach Sonne, Meer und gemeinsamem Essen schmecken. Bei uns stehen Gastfreundschaft, Qualität und traditionelle Rezepte im Mittelpunkt." FontSize="17" TextColor="#333333" LineHeight="1.25" />
+            <Border BackgroundColor="#A67C52" Padding="14">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+                <Label Text="Unser Konzept: bequem auswählen, entspannt bestellen und griechische Spezialitäten geniessen - direkt im Restaurant oder per Lieferservice nach Hause." TextColor="White" FontSize="16" />
+            </Border>
+            <Label Text="Unsere Küche" FontSize="22" FontAttributes="Bold" TextColor="#2F4A63" />
+            <Label Text="Auf der Karte finden Sie Klassiker wie Gyros, Moussaka, Souvlaki, Tzatziki und Baklava. Viele Speisen werden mit Olivenöl, Kräutern, Zitrone, Joghurt, frischem Gemüse und ausgewählten Gewürzen zubereitet. So entsteht eine Küche, die einfach, aromatisch und authentisch wirkt." FontSize="16" TextColor="#333333" />
+            <Label Text="Unsere Mission" FontSize="22" FontAttributes="Bold" TextColor="#2F4A63" />
+            <Label Text="Wir möchten unseren Gästen eine unkomplizierte, warme und mediterrane Erfahrung bieten. Die digitale Speisekarte hilft dabei, Gerichte übersichtlich zu entdecken, Allergene schnell zu erkennen und eine Lieferung bequem vorzubereiten." FontSize="16" TextColor="#333333" />
+            <Button Text="Kontakt anzeigen" Clicked="OnContactClicked" BackgroundColor="#FFD700" TextColor="#2F4A63" FontAttributes="Bold" CornerRadius="6" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

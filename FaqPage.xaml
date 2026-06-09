@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiProjekt.FaqPage"
+             Title="FAQ"
+             BackgroundColor="#F2EDE4">
+    <ScrollView>
+        <VerticalStackLayout Padding="18,16,18,28" Spacing="12" MaximumWidthRequest="820" HorizontalOptions="Center">
+            <Label Text="Hilfe &amp; FAQ" FontSize="30" FontAttributes="Bold" TextColor="#2F4A63" />
+            <Label Text="Tippen Sie auf eine Frage, um die Antwort auf- oder zuzuklappen." FontSize="15" TextColor="#4A4A4A" />
+
+            <Button Text="Wie finde ich ein Gericht schnell?" Clicked="OnToggleQuestion1" BackgroundColor="#2F4A63" TextColor="White" CornerRadius="6" />
+            <Label x:Name="Answer1" IsVisible="False" Text="Nutzen Sie die Suche oder den Kategorie-Picker auf der Speisekarte. So sehen Sie nur Vorspeisen, Hauptgerichte, Desserts oder Getränke." FontSize="16" TextColor="#333333" />
+
+            <Button Text="Wo sehe ich Allergene?" Clicked="OnToggleQuestion2" BackgroundColor="#2F4A63" TextColor="White" CornerRadius="6" />
+            <Label x:Name="Answer2" IsVisible="False" Text="Allergene stehen direkt unter jedem Gericht. Bei Unsicherheit können Sie in der Bestellung den Schalter für Allergie-Beratung aktivieren." FontSize="16" TextColor="#333333" />
+
+            <Button Text="Kann ich die Bestellung korrigieren?" Clicked="OnToggleQuestion3" BackgroundColor="#2F4A63" TextColor="White" CornerRadius="6" />
+            <Label x:Name="Answer3" IsVisible="False" Text="Ja. Auf der Zusammenfassung gibt es Zurück. Ihre Daten bleiben erhalten, bis Sie sie selbst überschreiben." FontSize="16" TextColor="#333333" />
+
+            <Button Text="Was passiert bei falschen Eingaben?" Clicked="OnToggleQuestion4" BackgroundColor="#2F4A63" TextColor="White" CornerRadius="6" />
+            <Label x:Name="Answer4" IsVisible="False" Text="Die App zeigt eine klare Fehlermeldung direkt beim betroffenen Feld, zum Beispiel bei fehlendem Namen, ungültiger Telefonnummer oder fehlender Gerichtsauswahl." FontSize="16" TextColor="#333333" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

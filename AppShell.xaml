@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MauiProjekt.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MauiProjekt"
+    Title="GreekSpot"
+    FlyoutBackgroundColor="#F2EDE4"
+    Shell.BackgroundColor="#2F4A63"
+    Shell.ForegroundColor="White"
+    Shell.TitleColor="White"
+    Shell.UnselectedColor="#F2EDE4">
+
+    <FlyoutItem Title="Speisekarte" FlyoutDisplayOptions="AsMultipleItems">
+        <ShellContent Title="Speisekarte" ContentTemplate="{DataTemplate local:MainPage}" Route="menu" />
+        <ShellContent Title="Bestellen" ContentTemplate="{DataTemplate local:OrderPage}" Route="order" />
+        <ShellContent Title="Zusammenfassung" ContentTemplate="{DataTemplate local:SummaryPage}" Route="summary" />
+        <ShellContent Title="Über uns" ContentTemplate="{DataTemplate local:InfoPage}" Route="info" />
+        <ShellContent Title="FAQ" ContentTemplate="{DataTemplate local:FaqPage}" Route="faq" />
+        <ShellContent Title="Kontakt" ContentTemplate="{DataTemplate local:ContactPage}" Route="contact" />
+        <ShellContent Title="Standort" ContentTemplate="{DataTemplate local:LocationPage}" Route="location" />
+    </FlyoutItem>
+
+</Shell>

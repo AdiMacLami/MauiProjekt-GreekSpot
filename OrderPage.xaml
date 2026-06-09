@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiProjekt.OrderPage"
+             Title="Bestellen"
+             BackgroundColor="#F2EDE4">
+    <ScrollView>
+        <VerticalStackLayout x:Name="PageContainer" Spacing="0" MaximumWidthRequest="760" HorizontalOptions="Fill">
+            <Grid x:Name="HeaderGrid" BackgroundColor="#001D34" Padding="20,16" ColumnDefinitions="52,*,44" ColumnSpacing="12">
+                <Image Source="greekspot_logo.png" WidthRequest="48" HeightRequest="48" />
+                <VerticalStackLayout Grid.Column="1" Spacing="0" VerticalOptions="Center">
+                    <Label Text="GREEK SPOT" FontSize="19" FontAttributes="Bold" TextColor="White" />
+                <Label Text="Authentisch. Griechisch. Geniessen." FontSize="11" TextColor="#F2EDE4" />
+                </VerticalStackLayout>
+                <Label Grid.Column="2" Text="🛒" FontSize="28" TextColor="#FFD700" VerticalTextAlignment="Center" HorizontalTextAlignment="Center" />
+            </Grid>
+
+            <VerticalStackLayout x:Name="ContentContainer" Padding="20,18,20,28" Spacing="13">
+            <Grid x:Name="StepGrid" ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="8" Margin="0,0,0,6">
+                <Border BackgroundColor="#001D34" WidthRequest="24" HeightRequest="24"><Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape><Label Text="1" TextColor="White" FontSize="12" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" /></Border>
+                <Label Grid.Column="1" Text="Bestellung" FontSize="12" TextColor="#001D34" VerticalOptions="Center" />
+                <Border Grid.Column="2" BackgroundColor="#FFD700" WidthRequest="24" HeightRequest="24"><Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape><Label Text="2" TextColor="#001D34" FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" /></Border>
+                <Label Grid.Column="3" Text="Daten &amp; Adresse" FontSize="12" TextColor="#A67C52" FontAttributes="Bold" VerticalOptions="Center" />
+                <Border Grid.Column="4" BackgroundColor="#767676" WidthRequest="24" HeightRequest="24"><Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape><Label Text="3" TextColor="White" FontSize="12" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" /></Border>
+            </Grid>
+
+            <Label x:Name="PageTitle" Text="Ihre Daten &amp; Adresse" FontSize="30" FontAttributes="Bold" TextColor="#001D34" />
+            <Label Text="Bitte geben Sie Ihre Daten und Lieferadresse ein." FontSize="15" TextColor="#4A4A4A" />
+
+            <Label Text="Persönliche Daten" FontAttributes="Bold" TextColor="#001D34" FontSize="18" Margin="0,8,0,0" />
+            <Grid x:Name="NameGrid" ColumnDefinitions="*,*" ColumnSpacing="10" RowSpacing="8">
+                <VerticalStackLayout>
+                    <Entry x:Name="NameEntry" Placeholder="Vorname *" BackgroundColor="White" />
+                    <Label x:Name="NameError" TextColor="#B00020" FontSize="12" IsVisible="False" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1">
+                    <Entry x:Name="LastNameEntry" Placeholder="Nachname *" BackgroundColor="White" />
+                    <Label x:Name="LastNameError" TextColor="#B00020" FontSize="12" IsVisible="False" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Entry x:Name="EmailEntry" Placeholder="E-Mail *" Keyboard="Email" BackgroundColor="White" />
+            <Label x:Name="EmailError" TextColor="#B00020" FontSize="12" IsVisible="False" />
+
+            <Entry x:Name="PhoneEntry" Placeholder="Telefonnummer *" Keyboard="Telephone" BackgroundColor="White" />
+            <Label x:Name="PhoneError" TextColor="#B00020" FontSize="12" IsVisible="False" />
+
+            <Label Text="Lieferadresse" FontAttributes="Bold" TextColor="#001D34" FontSize="18" Margin="0,8,0,0" />
+            <Entry x:Name="StreetEntry" Placeholder="Strasse &amp; Hausnummer *" BackgroundColor="White" />
+            <Label x:Name="StreetError" TextColor="#B00020" FontSize="12" IsVisible="False" />
+
+            <Grid x:Name="AddressGrid" ColumnDefinitions="*,*" ColumnSpacing="10" RowSpacing="8">
+                <VerticalStackLayout>
+                    <Entry x:Name="ZipEntry" Placeholder="PLZ *" Keyboard="Numeric" BackgroundColor="White" />
+                    <Label x:Name="ZipError" TextColor="#B00020" FontSize="12" IsVisible="False" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1">
+                    <Entry x:Name="CityEntry" Placeholder="Ort *" BackgroundColor="White" />
+                    <Label x:Name="CityError" TextColor="#B00020" FontSize="12" IsVisible="False" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Label Text="Zusätzliche Informationen (optional)" FontAttributes="Bold" TextColor="#001D34" FontSize="18" Margin="0,8,0,0" />
+            <Entry x:Name="DeliveryNoteEntry" Placeholder="Lieferhinweis, z. B. bitte an der Haustür klingeln" BackgroundColor="White" />
+
+            <Label Text="Gericht" FontAttributes="Bold" TextColor="#001D34" />
+            <Picker x:Name="DishPicker" Title="Gericht auswählen" BackgroundColor="White" />
+            <Label x:Name="DishError" TextColor="#B00020" FontSize="13" IsVisible="False" />
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <VerticalStackLayout>
+                    <Label Text="Anzahl" FontAttributes="Bold" TextColor="#001D34" />
+                    <Label x:Name="QuantityLabel" Text="1 Portion" FontSize="17" TextColor="#333333" />
+                </VerticalStackLayout>
+                <Stepper Grid.Column="1" x:Name="QuantityStepper" Minimum="1" Maximum="8" Increment="1" Value="1" ValueChanged="OnQuantityChanged" />
+            </Grid>
+
+            <Grid x:Name="DeliveryTimeGrid" ColumnDefinitions="*,*" ColumnSpacing="10" RowSpacing="8">
+                <VerticalStackLayout>
+                    <Label Text="Lieferdatum" FontAttributes="Bold" TextColor="#001D34" />
+                    <DatePicker x:Name="PickupDatePicker" BackgroundColor="White" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="Lieferzeit" FontAttributes="Bold" TextColor="#001D34" />
+                    <TimePicker x:Name="PickupTimePicker" BackgroundColor="White" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <Label Text="Allergie-Beratung durch Service gewünscht" TextColor="#001D34" VerticalOptions="Center" />
+                <Switch Grid.Column="1" x:Name="AllergySwitch" />
+            </Grid>
+
+            <Label Text="Trinkgeld" FontAttributes="Bold" TextColor="#001D34" />
+            <Grid ColumnDefinitions="*,56">
+                <Slider x:Name="TipSlider" Minimum="0" Maximum="15" ValueChanged="OnTipChanged" />
+                <Label Grid.Column="1" x:Name="TipLabel" Text="0%" TextColor="#2F4A63" HorizontalTextAlignment="End" VerticalOptions="Center" />
+            </Grid>
+
+            <HorizontalStackLayout Spacing="10">
+                <CheckBox x:Name="ConfirmCheckBox" />
+                <Label Text="Ich bestätige, dass meine Angaben korrekt sind." VerticalOptions="Center" TextColor="#333333" LineBreakMode="WordWrap" />
+            </HorizontalStackLayout>
+            <Label x:Name="ConfirmError" TextColor="#B00020" FontSize="13" IsVisible="False" />
+
+            <Grid x:Name="ActionGrid" ColumnDefinitions="*,*" ColumnSpacing="10" RowSpacing="10" Margin="0,8,0,0">
+                <Button Text="Abbrechen" Clicked="OnCancelClicked" BackgroundColor="#D9D9D9" TextColor="#2F4A63" CornerRadius="6" />
+                <Button Grid.Column="1" Text="Weiter zur Bestätigung" Clicked="OnSubmitClicked" BackgroundColor="#FDB51B" TextColor="#001D34" FontAttributes="Bold" CornerRadius="6" />
+            </Grid>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

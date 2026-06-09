@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiProjekt.LocationPage"
+             Title="Standort"
+             BackgroundColor="#F2EDE4">
+    <ScrollView>
+        <VerticalStackLayout Padding="18,16,18,28" Spacing="16" MaximumWidthRequest="760" HorizontalOptions="Center">
+            <Grid BackgroundColor="#001D34" Padding="18,14" ColumnDefinitions="60,*" ColumnSpacing="12">
+                <Image Source="greekspot_logo.png" WidthRequest="54" HeightRequest="54" Aspect="AspectFit" />
+                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                    <Label Text="GREEK SPOT" FontSize="20" FontAttributes="Bold" TextColor="White" />
+                    <Label Text="Lieferservice rund um Liebefeld und Bern" FontSize="13" TextColor="#F2EDE4" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Label Text="Standort" FontSize="30" FontAttributes="Bold" TextColor="#2F4A63" />
+            <Border Stroke="#D9D9D9" BackgroundColor="White" Padding="16">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Restaurant" FontSize="18" FontAttributes="Bold" TextColor="#2F4A63" />
+                    <Label Text="GreekSpot Restaurant" FontSize="16" TextColor="#333333" />
+                    <Label Text="Schwarzenburgstrasse 101" FontSize="16" TextColor="#333333" />
+                    <Label Text="3097 Liebefeld" FontSize="16" TextColor="#333333" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Stroke="#D9D9D9" BackgroundColor="White" Padding="16">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Liefergebiet" FontSize="18" FontAttributes="Bold" TextColor="#2F4A63" />
+                    <Label Text="Wir liefern nach Liebefeld, Köniz, Wabern und in ausgewählte Quartiere der Stadt Bern. Die Lieferzeit beträgt je nach Auslastung ca. 30-45 Minuten." FontSize="16" TextColor="#333333" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Zur Speisekarte" Clicked="OnMenuClicked" BackgroundColor="#FFD700" TextColor="#2F4A63" FontAttributes="Bold" CornerRadius="6" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

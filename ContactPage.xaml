@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiProjekt.ContactPage"
+             Title="Kontakt"
+             BackgroundColor="#F2EDE4">
+    <ScrollView>
+        <VerticalStackLayout Padding="18,16,18,28" Spacing="14" MaximumWidthRequest="760" HorizontalOptions="Center">
+            <Image Source="greekspot_logo.png" WidthRequest="110" HeightRequest="110" HorizontalOptions="Center" />
+            <Label Text="Kontakt" FontSize="30" FontAttributes="Bold" TextColor="#2F4A63" />
+            <Border Stroke="#D9D9D9" BackgroundColor="White" Padding="16">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="GreekSpot Liebefeld" FontSize="22" FontAttributes="Bold" TextColor="#2F4A63" />
+                    <Label Text="Schwarzenburgstrasse 101, 3097 Liebefeld" FontSize="16" TextColor="#333333" />
+                    <Label Text="Telefon: +41 31 000 00 00" FontSize="16" TextColor="#333333" />
+                    <Label Text="Öffnungszeiten: Mo-Sa, 11:00-22:00" FontSize="16" TextColor="#333333" />
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="Wenn die digitale Karte unklar ist, hilft das Servicepersonal direkt am Tisch. Für Fragen zu Lieferung, Allergenen oder Öffnungszeiten sind wir telefonisch erreichbar." FontSize="16" TextColor="#333333" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Text="FAQ" Clicked="OnFaqClicked" BackgroundColor="#D9D9D9" TextColor="#2F4A63" CornerRadius="6" />
+                <Button Grid.Column="1" Text="Standort" Clicked="OnLocationClicked" BackgroundColor="#FFD700" TextColor="#2F4A63" FontAttributes="Bold" CornerRadius="6" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
